@@ -17,7 +17,6 @@ export class AlertsPage extends BasePage {
 
     // Page verification required by BasePage
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();  // Ensure the page is fully loaded before any checks
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.alertButton);
         await this.verifyElementVisible(this.confirmButton);

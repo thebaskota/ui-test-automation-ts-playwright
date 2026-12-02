@@ -1,32 +1,19 @@
 // src/tests/textbox.page.spec.ts
 
 import { test, expect } from '@playwright/test';
-import { DemoQAPage } from '../pages/demoqa.page';
-import { ElementsPage } from '../pages/elements.page';
 import { TextBoxPage } from '../pages/textbox.page';
 import { DemoQAData } from '../testdata/demoqa.data';
-import { handleTestFailure } from '../utils/helpers';
 
 test.describe('Text Box Page Tests', () => {
   let textBoxPage: TextBoxPage;
-  let demoQAPage: DemoQAPage;
-  let elementsPage: ElementsPage;
 
   test.beforeEach(async ({ page }) => {
-    demoQAPage = new DemoQAPage(page);
-    await demoQAPage.navigate();
-    await demoQAPage.verifyPageLoaded();
-    elementsPage = await demoQAPage.navigateToElements();
-    await elementsPage.verifyPageLoaded();
-    textBoxPage = await elementsPage.navigateToTextBox();
+    textBoxPage = new TextBoxPage(page);
+    await textBoxPage.navigate();
     await textBoxPage.verifyPageLoaded();
   });
 
-  test.afterEach(async ({ page }, testInfo) => {
-    await handleTestFailure(page, testInfo, textBoxPage.getPageName());
-  });
-
-  test('should submit form and show output with entered values @smoke', async () => {
+  test('shows the submitted name and email', { tag: '@regression' }, async () => {
     const { name, email } = DemoQAData.users.standard;
 
     await textBoxPage.fillForm(name, email);
@@ -37,7 +24,7 @@ test.describe('Text Box Page Tests', () => {
     await expect(textBoxPage.output).toContainText(email);
   });
 
-  test('should get an error when email is incorrect @regression', async () => {
+  test('flags a malformed email and keeps the output hidden', { tag: '@regression' }, async () => {
     const nameOnly = DemoQAData.users.standard.name;
     const incorrectEmail = DemoQAData.users.incorrect.email;
 

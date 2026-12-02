@@ -18,7 +18,6 @@ export class RadioButtonPage extends BasePage {
 
     // Page verification required by BasePage
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.yesRadio);
     }

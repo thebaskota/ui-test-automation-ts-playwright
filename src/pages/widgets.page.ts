@@ -15,7 +15,6 @@ export class WidgetsPage extends BasePage {
 
     // Optional: Add navigation or verification methods as needed
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();  // Ensure the page is fully loaded before any checks
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.accordianMenuItem);
     }

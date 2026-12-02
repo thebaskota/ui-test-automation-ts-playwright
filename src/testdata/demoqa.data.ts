@@ -2,8 +2,8 @@
 export const DemoQAData = {
     users: {
         standard: {
-            name: 'Pradip Baskota',
-            email: 'pradip@test.com'
+            name: 'Sample Tester',
+            email: 'tester@example.com'
         },
         empty: {
             name: '',
@@ -11,15 +11,15 @@ export const DemoQAData = {
         },
         incorrect: {
             name: '',
-            email: 'pradip@test'
+            email: 'invalid-email'
         }
     },
     forms: {
-        validFirstName: 'Pradip',
+        validFirstName: 'Sample',
         invalidFirstName: '123',
         validPhone: '1234567890',
         invalidPhone: '',
-        validLastName: "Test",
+        validLastName: 'Tester',
         gender: 'Male'
 
     }

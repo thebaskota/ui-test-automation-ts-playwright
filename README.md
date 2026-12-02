@@ -1,195 +1,40 @@
-# README for Running Playwright UI Tests
+# TypeScript Playwright UI Test Automation
 
-## Overview
+Browser tests for DemoQA using TypeScript, Playwright Test, and page objects. Start with the Practice Form smoke tests. They check a successful submission and the validation shown when a required field is missing. [Practice Form tests](src/tests/practice-form.page.spec.ts) · [DemoQA](https://demoqa.com/)
 
-This repository contains UI tests using Playwright, written in TypeScript. The tests are designed to run on various pages of the DemoQA site, verifying the functionality and correctness of UI elements. This README will guide you through the steps to get started with the project, run the tests, and view the results.
+## Quick start
 
----
-
-## Prerequisites
-
-Before running the tests, you need to ensure you have the following tools installed and set up:
-
-1. **Node.js**: Make sure you have Node.js installed on your system. You can verify this by running:
-
-   ```bash
-   node --version
-   ```
-
-   If Node.js is not installed, download it from the official [Node.js website](https://nodejs.org/) and install it.
-
-2. **Git**: You need Git to clone the repository. Verify if you have Git installed by running:
-
-   ```bash
-   git --version
-   ```
-
-   If Git is not installed, download it from the official [Git website](https://git-scm.com/) and install it.
-
----
-
-## Setting Up the Project
-
-Follow these steps to set up the project on your local machine:
-
-1. **Clone the Repository**:
-
-   Open your terminal and clone the GitHub repository to your local machine:
-
-   ```bash
-   git clone https://github.com/thebaskota/ui-test-automation-ts-playwright.git
-   ```
-
-
-2. **Navigate to the Project Folder**:
-
-   Change to the project directory:
-
-   ```bash
-   cd ui-test-automation-ts-playwright
-   ```
-
-3. **Install Dependencies**:
-
-   Run the following command to install all required dependencies:
-
-   ```bash
-   npm install
-   ```
-
-   This will install Playwright, TypeScript, and other necessary development dependencies.
-
-4. **Install Playwright Browsers**:  
-   Ensure Playwright downloads the required browser binaries (Chromium by default):  
-   ```bash
-   npx playwright install chromium
-   ```  
-   *(This step prevents failures due to missing browsers during test execution.)*  
-
----
-
-## Running the Tests
-
-Once you have set up the project and installed the dependencies, you can run the tests.
-
-### 1. **Running the Tests in Headless Mode (Default)**
-
-To run the tests without opening the browser UI, use the following command:
+Use Node.js 22. Playwright installs its matching Chromium build. Running the tests requires access to the live DemoQA site. [Node version](.nvmrc)
 
 ```bash
-npm test
+git clone https://github.com/thebaskota/ui-test-automation-ts-playwright.git
+cd ui-test-automation-ts-playwright
+npm ci
+npx playwright install chromium
+npm run test:smoke
 ```
 
-This command will execute the tests in headless mode (no browser UI) and generate an HTML report of the results.
+| Command | What it runs |
+| --- | --- |
+| `npm run test:smoke` | The two Practice Form checks in headless Chromium |
+| `npm test` | All 13 tests in headless Chromium |
+| `npm run test:headed` | All tests with the browser window open |
+| `npm run typecheck` | TypeScript checks for the suite |
 
-### 2. **Running the Tests in Headed Mode (With Browser UI)**
+## Test coverage
 
-If you want to run the tests while seeing the browser UI (useful for debugging), use the following command:
+| Feature | What the tests verify |
+| --- | --- |
+| [Practice Form](src/tests/practice-form.page.spec.ts) | The confirmation shows the exact submitted name, email, and phone. A missing phone or malformed email prevents confirmation and flags the field. |
+| [Homepage](src/tests/demoqa.page.spec.ts) and [Elements](src/tests/elements.page.spec.ts) | Category cards are visible, selected cards open their destination, and the Elements menu opens Text Box. |
+| [Text Box](src/tests/textbox.page.spec.ts) | A valid submission shows the name and email. A malformed email is flagged and the result stays hidden. |
+| [Radio Button](src/tests/radiobutton.page.spec.ts) | Yes and Impressive appear as the selected result. No is disabled. |
+| [Drag and drop](src/tests/droppable.page.spec.ts) | The target displays `Dropped!` after receiving the draggable element. |
 
-```bash
-npm run test:headed
-```
+Page objects own the routes, locators, and browser actions. The specs assert the outcomes. Each test uses Playwright’s `page` fixture, which gives it an isolated browser context. `DEMOQA_BASE_URL` can override the default site URL for a run. [Page objects](src/pages/) · [Test data](src/testdata/demoqa.data.ts) · [Playwright config](playwright.config.ts)
 
-This will open the browser during the test execution and show the UI while tests run. It also generates an HTML report.
+## Reports and CI
 
-### 3. **Viewing the Test Report**
+Run `npm run report` to open the report in `playwright-report/`. Failed cases retain screenshots and traces under `test-results/`. Open the trace from the HTML report to inspect the failed action, the page snapshot, and the assertion. [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer)
 
-Once the tests have finished running, you can view the detailed test report. Use the following command to open the report:
-
-```bash
-npm run report
-```
-
-This will open the HTML report generated after the test run. You can view test results, logs, and screenshots if any failures occurred.
-
----
-
-## Directory Structure
-
-Here is a basic overview of the directory structure:
-
-```
-/ts-playwright-ui-test
-|-- /node_modules            # Dependencies installed by npm
-|-- /src                     # Source code for pages and tests
-|   |-- /pages               # Page object models for each page (e.g., PracticeFormPage, DemoQAPage)
-|   |-- /testdata            # Test data used in the tests
-|   |-- /tests               # Test scripts (e.g., practice-form.page.spec.ts)
-|-- /screenshots             # Screenshots captured during test failures
-|-- /reports                 # Playwright HTML report (generated after test run)
-|-- package.json             # Project metadata and dependencies
-|-- tsconfig.json            # TypeScript configuration
-|-- README.md                # This file
-```
-
----
-
-## Test Data
-
-The tests make use of test data defined in `src/testdata/demoqa.data.ts`. You can update this file with different user data or form input data to test various scenarios. The test data includes:
-
-* **Standard User Data**: For successful form submissions.
-* **Invalid Data**: For testing failure scenarios, like incorrect email or missing required fields.
-
-Example test data structure:
-
-```ts
-export const DemoQAData = {
-    users: {
-        standard: {
-            name: 'Pradip Baskota',
-            email: 'pradip@test.com'
-        },
-        empty: {
-            name: '',
-            email: ''
-        },
-        incorrect: {
-            name: '',
-            email: 'pradip@test'
-        }
-    },
-    forms: {
-        validFirstName: 'Pradip',
-        validPhone: '1234567890',
-        invalidPhone: '',
-        gender: 'Male'
-    }
-};
-```
-
----
-
-## Modifying the Tests
-
-If you need to modify the test steps or add new ones, you can update the test files located in the `src/tests` directory. The tests are based on the Page Object Model (POM) design, which makes it easy to maintain and extend.
-
-For example, to add a new test for form submission, you would:
-
-1. Create or modify a test file in `src/tests`.
-2. Import the relevant page classes from `src/pages`.
-3. Use the page objects to interact with the page and assert the expected outcomes.
-
----
-
-## Troubleshooting
-
-If you encounter any issues running the tests, consider the following:
-
-* **Playwright Installation Issues**: Ensure that all dependencies are installed properly by running `npm install` again.
-
-* **Browser Issues**: If the tests are failing due to browser issues, you may need to update your browser dependencies by running:
-
-  ```bash
-  npx playwright install
-  ```
-
-  This will ensure that all supported browsers (Chromium, Firefox, and WebKit) are installed.
-
-* **Test Failures**: If a test fails, check the HTML report generated in the `/reports` folder. Playwright also saves screenshots of failed tests in the `/screenshots` folder.
-
----
-
-## Conclusion
-
-This README has covered how to set up the project, run the tests, and view the results. If you need to modify the tests or add new ones, follow the Page Object Model (POM) structure for easy test maintenance.
+GitHub Actions runs the same two smoke tests on pull requests targeting `main` and on pushes to `main`. Download `playwright-smoke-results` from the run summary to get the HTML report and test artifacts. From the repository root, open the extracted report with `npm run report -- /path/to/playwright-report`. [Workflow](.github/workflows/playwright-smoke.yml)

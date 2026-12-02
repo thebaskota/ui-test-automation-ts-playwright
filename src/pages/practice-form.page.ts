@@ -12,18 +12,26 @@ export class PracticeFormPage extends BasePage {
 
     // Locators
     get header() { return this.page.locator('.practice-form-wrapper h5'); }
-    get firstNameInput() { return this.page.locator('#firstName'); }
-    get lastNameInput() { return this.page.locator('#lastName'); }
-    get emailInput() { return this.page.locator('#userEmail'); }
+    get firstNameInput() { return this.page.getByPlaceholder('First Name', { exact: true }); }
+    get lastNameInput() { return this.page.getByPlaceholder('Last Name', { exact: true }); }
+    get emailInput() { return this.page.getByPlaceholder('name@example.com', { exact: true }); }
     get genderRadioMale() { return this.page.locator('label[for="gender-radio-1"]'); }
     get genderRadioFemale() { return this.page.locator('label[for="gender-radio-2"]'); }
-    get mobileNumberInput() { return this.page.locator('#userNumber'); }
-    get submitButton() { return this.page.locator('#submit'); }
-    get confirmationModal() { return this.page.locator('#example-modal-sizes-title-lg'); }
+    get mobileNumberInput() { return this.page.getByPlaceholder('Mobile Number', { exact: true }); }
+    get submitButton() { return this.page.getByRole('button', { name: 'Submit', exact: true }); }
+    get confirmationModal() { return this.page.getByRole('dialog'); }
+    get validatedForm() { return this.page.locator('form.was-validated'); }
+    get invalidMobileNumberInput() { return this.mobileNumberInput.and(this.page.locator(':invalid')); }
+    get invalidEmailInput() { return this.emailInput.and(this.page.locator(':invalid')); }
+
+    confirmationValue(label: string) {
+        return this.confirmationModal.getByRole('row').filter({
+            has: this.page.getByRole('cell', { name: label, exact: true }),
+        }).getByRole('cell').last();
+    }
 
     // Page verification Required by BasePage
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();  // Ensure the page is fully loaded before any checks
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.firstNameInput);
         await this.verifyElementVisible(this.submitButton);

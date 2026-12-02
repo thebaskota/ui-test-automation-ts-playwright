@@ -18,7 +18,6 @@ export class TextBoxPage extends BasePage {
 
     // Page verification Required by BasePage
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();  // Ensure the page is fully loaded before any checks
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.fullNameInput);
         await this.verifyElementVisible(this.submitButton);
