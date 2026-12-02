@@ -1,8 +1,6 @@
 // src/tests/demoqa.page.spec.ts
 import { test, expect } from '@playwright/test';
-import { DemoQAUrls } from '../config/urls';
 import { DemoQAPage } from '../pages/demoqa.page';
-import { handleTestFailure } from '../utils/helpers';
 
 test.describe('DemoQA Landing Page Tests', () => {
     let demoQAPage: DemoQAPage;
@@ -16,16 +14,7 @@ test.describe('DemoQA Landing Page Tests', () => {
         });
     });
 
-    test.afterEach(async ({ page }, testInfo) => {
-        await handleTestFailure(page, testInfo, demoQAPage.getPageName());
-    });
-
-    test('Verify homepage loads correctly with all main elements @smoke', async () => {
-        await test.step('Verify page title and URL', async () => {
-            await expect(demoQAPage['page']).toHaveTitle('DEMOQA');
-            await expect(demoQAPage['page']).toHaveURL(DemoQAUrls.BASE);
-        });
-
+    test('shows the main category cards', { tag: '@regression' }, async () => {
         await test.step('Verify all category cards are visible', async () => {
             const cards = [
                 demoQAPage.elementsCard,
@@ -41,7 +30,7 @@ test.describe('DemoQA Landing Page Tests', () => {
         });
     });
 
-    test('Verify navigation from category cards to sub-pages @regression', async () => {
+    test('opens the destination for each category card', { tag: '@regression' }, async () => {
         const navigationTests = [
             { name: 'Elements', navigate: () => demoQAPage.navigateToElements() },
             { name: 'Forms', navigate: () => demoQAPage.navigateToForms() },

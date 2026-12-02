@@ -1,6 +1,5 @@
 // src/pages/base/base.page.ts
 import { Page, Locator, expect } from '@playwright/test';
-import { DemoQAUrls, LoadStates } from '../../config/urls';
 
 export abstract class BasePage {
     protected readonly page: Page;
@@ -16,24 +15,11 @@ export abstract class BasePage {
      * All subclasses must implement this.
      */
     abstract verifyPageLoaded(): Promise<void>;
-    
-    /**
-     * Wait for the page to load based on the provided state.
-     * @param state Load state: "load", "domcontentloaded", "networkidle", etc.
-     */
-    async waitForPageLoad(state: LoadStates = "load"): Promise<void> {
-        try {
-            await this.page.waitForLoadState(state, { timeout: 60000 });
-        } catch (error) {
-            console.error(`Error while waiting for load state ${state}: `, error);
-        }
-    }
-
     /**
      * Verifies that the current page URL matches the expected URL.
      */
     async verifyPageUrl(): Promise<void> {
-        await expect(this.page).toHaveURL(new RegExp(this.PAGE_URL));
+        await expect(this.page).toHaveURL(this.PAGE_URL);
     }
 
     /**
@@ -56,7 +42,7 @@ export abstract class BasePage {
      * Navigates to the page URL and verifies the page URL matches the expected one.
      */
     async navigate(): Promise<void> {
-        await this.page.goto(`${DemoQAUrls.BASE}${this.PAGE_URL}`);
+        await this.page.goto(this.PAGE_URL, { waitUntil: 'domcontentloaded' });
         await this.verifyPageUrl();
     }
 

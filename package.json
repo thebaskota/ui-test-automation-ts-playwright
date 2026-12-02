@@ -4,8 +4,10 @@
   "description": "UI Test Automation Framework using TypeScript and Playwright",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test --reporter=html",
-    "test:headed": "playwright test --headed --reporter=html",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:smoke": "playwright test --grep @smoke",
+    "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
   "keywords": [

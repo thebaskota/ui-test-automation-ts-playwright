@@ -13,13 +13,12 @@ export class ElementsPage extends BasePage {
     }
 
     // Locators
-    get textBoxMenuItem() { return this.page.locator('li:has-text("Text Box")'); }
-    get checkBoxMenuItem() { return this.page.locator('li:has-text("Check Box")'); }
-    get radioButtonMenuItem() { return this.page.locator('li:has-text("Radio Button")'); }
+    get textBoxMenuItem() { return this.page.getByRole('link', { name: 'Text Box', exact: true }); }
+    get checkBoxMenuItem() { return this.page.getByRole('link', { name: 'Check Box', exact: true }); }
+    get radioButtonMenuItem() { return this.page.getByRole('link', { name: 'Radio Button', exact: true }); }
 
     // Page verification
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();  // Ensure the page is fully loaded before any checks
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.textBoxMenuItem);
     }

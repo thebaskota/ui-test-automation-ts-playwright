@@ -17,7 +17,6 @@ export class DroppablePage extends BasePage {
 
     // Page verification Required by BasePage
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.draggable);
         await this.verifyElementVisible(this.dropTarget);
@@ -25,30 +24,7 @@ export class DroppablePage extends BasePage {
 
     // Actions
     async dragToTarget(): Promise<void> {
-        await this.draggable.dragTo(this.dropTarget);
+        await this.draggable.dragTo(this.dropTarget, { steps: 10 });
     }
-
-    async verifyDropped(): Promise<boolean> {
-        await this.dropText.waitFor();
-        await this.dropTarget.waitFor();
-        await this.dropText.scrollIntoViewIfNeeded();
-        await this.verifyElementVisible(this.dropText);
-        await this.page.waitForTimeout(500); // slight delay for UI update
-
-        const dropTextHandle = await this.dropText.elementHandle();
-        if (!dropTextHandle) return false;
-
-        try {
-            await this.page.waitForFunction(
-                (el) => el.textContent?.includes('Dropped!'),
-                dropTextHandle,
-                { timeout: 1000 }
-            );
-            return true;
-        } catch {
-            return false;
-        }
-    }
-
 
 }

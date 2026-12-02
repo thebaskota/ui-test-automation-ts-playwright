@@ -22,7 +22,6 @@ export class FormsPage extends BasePage {
 
     // Page verification
     async verifyPageLoaded(): Promise<void> {
-        await this.waitForPageLoad();  // Ensure the page is fully loaded before any checks
         await this.verifyPageUrl();
         await this.verifyElementVisible(this.practiceFormMenuItem);
     }
